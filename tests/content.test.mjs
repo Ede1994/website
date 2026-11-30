@@ -14,9 +14,17 @@ const routes = new Set(["/", "/activities", "/research", "/imprint", "/privacy",
 test("event years run newest first with unknown dates last", () => {
   const items = ["ai-for-coral-reefs", "fruitpunch-ai-in-practice", "fomo26", "medicss-2022"]
     .map(slug => activities.find(item => item.slug === slug));
-  const groups = groupActivitiesByYear(items);
+  const undated = { ...items[0], slug: "undated-example", year: undefined };
+  const groups = groupActivitiesByYear([undated, ...items]);
   assert.deepEqual(groups.map(group => group.year), [2026, 2022, undefined]);
-  assert.deepEqual(groups.flatMap(group => group.items.map(item => item.slug)), ["fomo26", "fruitpunch-ai-in-practice", "medicss-2022", "ai-for-coral-reefs"]);
+  assert.deepEqual(groups.flatMap(group => group.items.map(item => item.slug)), ["fomo26", "ai-for-coral-reefs", "fruitpunch-ai-in-practice", "medicss-2022", "undated-example"]);
+});
+
+test("2026 hackathons follow the confirmed chronology, newest first", () => {
+  const items = activities.filter(item => item.category === "Hackathon");
+  const groups = groupActivitiesByYear(items);
+  assert.deepEqual(groups.map(group => group.year), [2026]);
+  assert.deepEqual(groups[0].items.map(item => item.slug), ["medtech-and-more", "healthcare-hackathon-munich", "healthcare-hackathon-erlangen", "healthcare-hackathon-wuerzburg"]);
 });
 
 test("visited places match the map geometry identifiers", () => {

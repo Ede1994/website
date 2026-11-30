@@ -6,6 +6,8 @@ export type Activity = {
   category: "Challenge" | "Hackathon" | "Summer school";
   location: string;
   year?: number;
+  /** Chronological position within a year: larger values are more recent, without implying exact dates. */
+  orderInYear?: number;
   role: string;
   summary: string;
   story: string[];
@@ -61,6 +63,7 @@ export const activities: Activity[] = [
     category: "Hackathon",
     location: "Würzburg, Germany",
     year: 2026,
+    orderInYear: 1,
     role: "Participant · CUPID team",
     summary: "Building CUPID: exploring how local image analysis can support clinical AI without sending medical images to a cloud model.",
     story: [
@@ -88,10 +91,12 @@ export const activities: Activity[] = [
     title: "Healthcare Hackathon Bayern · Erlangen",
     category: "Hackathon",
     location: "Erlangen, Germany",
+    year: 2026,
+    orderInYear: 2,
     role: "Participant",
     summary: "Part of my Healthcare Hackathon Bayern journey: working across healthcare and technology in Erlangen.",
     story: [
-      "I took part in the Erlangen edition of Healthcare Hackathon Bayern. These events bring people from healthcare and technology together to work on practical challenges.",
+      "I took part in the Erlangen edition of Healthcare Hackathon Bayern in 2026, shortly before the Munich hackathon. These events bring people from healthcare and technology together to work on practical challenges.",
     ],
     tags: ["Healthcare", "Teamwork", "Prototyping"],
     resources: [{ label: "Healthcare Hackathon Bayern", url: "https://www.bayern-innovativ.de/emagazin/detail/healthcare-hackathon-bayern/" }],
@@ -101,7 +106,7 @@ export const activities: Activity[] = [
       alt: "Eric Einspänner with his team in front of the Healthcare Hackathon Bayern Erlangen stage.",
       width: 1600,
       height: 1066,
-      caption: "With the team at Healthcare Hackathon Bayern in Erlangen.",
+      caption: "With the team at Healthcare Hackathon Bayern in Erlangen in 2026, shortly before the Munich edition.",
     }],
   },
   {
@@ -110,6 +115,7 @@ export const activities: Activity[] = [
     category: "Hackathon",
     location: "Munich, Germany",
     year: 2026,
+    orderInYear: 3,
     role: "Team member · Move2Med",
     summary: "Our Move2Med team won the Greatest Impact on the Healthcare System award for a digital patient transport workflow.",
     story: [
@@ -138,6 +144,7 @@ export const activities: Activity[] = [
     category: "Hackathon",
     location: "Magdeburg, Germany",
     year: 2026,
+    orderInYear: 4,
     role: "Organising team",
     summary: "Helping bring clinical, research, and industry challenges together at Research Campus STIMULATE.",
     story: [
@@ -185,12 +192,13 @@ export const activities: Activity[] = [
     title: "AI for Coral Reefs",
     category: "Challenge",
     location: "FruitPunch AI × ReefSupport",
+    year: 2022,
     role: "Challenge participant",
     summary: "Applying computer vision to coral detection and segmentation for underwater reef monitoring.",
     story: [
-      "This FruitPunch AI × ReefSupport challenge explored automated coral detection and segmentation in underwater imagery, using YOLOv8 and the Segment Anything Model.",
+      "In 2022, I took part in this FruitPunch AI × ReefSupport challenge, exploring automated coral detection and segmentation in underwater imagery.",
     ],
-    tags: ["Computer vision", "YOLOv8", "SAM"],
+    tags: ["Computer vision", "Detection", "Segmentation"],
     resources: [],
     media: [],
   },
