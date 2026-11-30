@@ -66,7 +66,10 @@ export default function Home() {
               <p className="hero-work">I lead the {site.researchGroup} research group at <a href={links.employer.url} {...external("employer")}>Research Campus STIMULATE</a>, Otto von Guericke University Magdeburg.</p>
               <div className="hero-meta"><LocalClock timezone={site.timezone} city="Magdeburg" /><span className="meta-chip">Open to projects & collaborations</span></div>
               <div className="hero-cta"><a className="btn btn--primary" href={links.email.url}>Let&apos;s discuss a project</a><a className="btn btn--ghost" href="#projects">Explore my work</a></div>
-              <Link className="hero-highlight" href="/activities/fomo26"><span className="highlight-medal" aria-hidden="true">✦</span><span><strong>2nd place · MICCAI FOMO26</strong><br />Brain MRI foundation models · Team BrainAI</span></Link>
+              <nav className="hero-highlights" aria-label="Selected awards">
+                <Link className="hero-highlight" href="/activities/healthcare-hackathon-munich"><span className="highlight-medal" aria-hidden="true">✦</span><span><strong>Winner · Healthcare Hackathon Munich</strong><br />Greatest Impact on the Healthcare System · Team Move2Med</span></Link>
+                <Link className="hero-highlight" href="/activities/fomo26"><span className="highlight-medal" aria-hidden="true">✦</span><span><strong>2nd place · MICCAI FOMO26</strong><br />Brain MRI foundation models · Team BrainAI</span></Link>
+              </nav>
             </section>
 
             <Reveal id="projects">
