@@ -1,14 +1,34 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { activities } from "../data/activities.ts";
 import { featured, other } from "../data/projects.ts";
 import { publications, contributions } from "../data/research.ts";
 import { community } from "../data/community.ts";
 import { legal } from "../data/legal.ts";
-import { SITE_URL, links } from "../data/site.ts";
+import { SITE_URL, links, visitedCountries, visitedUSStates } from "../data/site.ts";
+import { groupActivitiesByYear } from "../lib/activities.ts";
 
 const routes = new Set(["/", "/activities", "/research", "/imprint", "/privacy", ...activities.map(item => `/activities/${item.slug}`), ...featured.map(item => `/projects/${item.name}`)]);
+
+test("event years run newest first with unknown dates last", () => {
+  const items = ["ai-for-coral-reefs", "fruitpunch-ai-in-practice", "fomo26", "medicss-2022"]
+    .map(slug => activities.find(item => item.slug === slug));
+  const groups = groupActivitiesByYear(items);
+  assert.deepEqual(groups.map(group => group.year), [2026, 2022, undefined]);
+  assert.deepEqual(groups.flatMap(group => group.items.map(item => item.slug)), ["fomo26", "fruitpunch-ai-in-practice", "medicss-2022", "ai-for-coral-reefs"]);
+});
+
+test("visited places match the map geometry identifiers", () => {
+  const world = JSON.parse(readFileSync(new URL("../node_modules/world-atlas/countries-110m.json", import.meta.url), "utf8"));
+  const countryIds = new Set(world.objects.countries.geometries.map(item => String(item.id).padStart(3, "0")));
+  assert.equal(new Set(visitedCountries.map(item => item.id)).size, visitedCountries.length);
+  visitedCountries.forEach(item => assert.ok(countryIds.has(item.id), `Missing country geometry: ${item.name}`));
+  const us = JSON.parse(readFileSync(new URL("../node_modules/us-atlas/states-albers-10m.json", import.meta.url), "utf8"));
+  const states = new Map(us.objects.states.geometries.map(item => [String(item.id).padStart(2, "0"), item.properties.name]));
+  assert.equal(new Set(visitedUSStates.map(item => item.id)).size, visitedUSStates.length);
+  visitedUSStates.forEach(item => assert.equal(states.get(item.id), item.name));
+});
 
 test("content identifiers generate unique, safe routes", () => {
   for (const identifiers of [activities.map(item => item.slug), featured.map(item => item.name), publications.map(item => item.id), contributions.map(item => item.id)]) {

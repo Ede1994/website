@@ -6,7 +6,7 @@ import { activities } from "../data/activities.ts";
 import { featured } from "../data/projects.ts";
 import { contributions } from "../data/research.ts";
 import { legal } from "../data/legal.ts";
-import { SITE_URL } from "../data/site.ts";
+import { SITE_URL, visitedCountries, visitedUSStates } from "../data/site.ts";
 
 const port = process.env.TEST_PORT || "3179";
 const origin = `http://127.0.0.1:${port}`;
@@ -52,6 +52,10 @@ try {
       assert.ok(destinations.has(href), `${pathname}: broken internal link ${href}`);
     }
   }
+  const homepage = pages.find(page => page.pathname === "/").html;
+  assert.ok(!homepage.includes('href="https://ede1994.github.io'), "Retired website links must stay removed");
+  visitedCountries.forEach(country => assert.ok(homepage.includes(`aria-label="Visited: ${country.name}"`), `Visited country: ${country.name}`));
+  visitedUSStates.forEach(state => assert.ok(homepage.includes(`<title>${state.name} · Visited</title>`), `US state SVG title must be one text node: ${state.name}`));
   for (const pathname of ["/imprint", "/privacy"]) {
     const html = pages.find(page => page.pathname === pathname).html;
     assert.ok(html.includes(legal.street) && html.includes(legal.city), `${pathname}: legal contact`);

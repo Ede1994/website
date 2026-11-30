@@ -1,6 +1,6 @@
 import Link from "next/link";
 import DetailLayout from "@/components/DetailLayout";
-import ActivityCard from "@/components/ActivityCard";
+import ActivitySections from "@/components/ActivitySections";
 import { activities } from "@/data/activities";
 import { pageMetadata } from "@/lib/metadata";
 
@@ -13,7 +13,8 @@ export default function Activities() {
       <p className="section-eyebrow">Building together</p>
       <h1>Hackathons & challenges</h1>
       <p className="detail-lead">Clinical problems, new ideas, and teams that enjoy making things work. A selection of challenges I&apos;ve joined and events I help bring to life.</p>
-      <div className="activity-grid">{activities.map((activity) => <ActivityCard key={activity.slug} activity={activity} />)}</div>
+      <p className="activity-sort-note">Grouped by type, newest years first.</p>
+      <ActivitySections items={activities} idPrefix="events" />
     </DetailLayout>
   );
 }

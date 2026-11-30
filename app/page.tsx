@@ -8,7 +8,7 @@ import LocalClock from "@/components/LocalClock";
 import FloatingFlag from "@/components/FloatingFlag";
 import TechStack from "@/components/TechStack";
 import PlacesMap from "@/components/PlacesMap";
-import ActivityCard from "@/components/ActivityCard";
+import ActivitySections from "@/components/ActivitySections";
 import PublicationList from "@/components/PublicationList";
 import ContributionList from "@/components/ContributionList";
 import Stats from "@/components/Stats";
@@ -82,7 +82,7 @@ export default function Home() {
 
             <Reveal id="activities">
               <div className="section-header"><p className="section-eyebrow">Build, learn, collaborate</p><h2 className="section-title">Hackathons & challenges</h2><p className="section-subtitle">From brain MRI foundation models to hands-on healthcare prototypes.</p></div>
-              <div className="activity-grid">{activities.slice(0, 4).map((activity) => <ActivityCard key={activity.slug} activity={activity} />)}</div>
+              <ActivitySections items={activities.slice(0, 4)} idPrefix="home-events" />
               <Link className="section-link" href="/activities">All hackathons, challenges & events</Link>
             </Reveal>
 
@@ -108,7 +108,6 @@ export default function Home() {
               <h2 className="section-title">A little more about me</h2>
               <details className="quiet-details" id="stack"><summary>Tools, technologies & skills</summary><Stats stats={[{ value: featured.length, label: "Selected projects" }, { value: activities.length, label: "Hackathons & events" }, { value: publications.length, label: "Selected publications" }]} /><TechStack /><div className="skills-grid">{skills.map((group) => <div className="skill-group" key={group.category}><h3 className="skill-category">{group.category}</h3><div className="skill-pills">{group.items.map((item) => <span className="skill-pill" key={item}>{item}</span>)}</div></div>)}</div></details>
               <details className="quiet-details" id="places"><summary>Places I&apos;ve been</summary><PlacesMap /></details>
-              <details className="quiet-details"><summary>Earlier versions of this website</summary><p>The ideas and projects from my earlier pages now live together here. You can still visit the original <a href="https://ede1994.github.io/" target="_blank" rel="noopener noreferrer">personal page</a> and <a href="https://ede1994.github.io/portfolio/" target="_blank" rel="noopener noreferrer">developer portfolio</a>.</p></details>
             </Reveal>
           </div>
         </div>

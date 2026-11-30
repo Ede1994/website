@@ -14,7 +14,7 @@ npm run check    # lint, types, content validation, build, production route chec
 The GitHub Actions workflow runs the same checks for pushes and pull requests. Route checks start a temporary production server on port 3179 (`TEST_PORT` can override it).
 
 ## Edit content
-- `data/site.ts` – name, tagline, links, skills, visited countries
+- `data/site.ts` – name, tagline, links, skills, visited countries and US states
 - `data/projects.ts` – featured projects and other repos
 - `data/activities.ts` – hackathons/challenges, contribution, results, sources, media
 - `data/research.ts` – selected publications, talks, workshops and moderated sessions
@@ -30,11 +30,15 @@ The GitHub Actions workflow runs the same checks for pushes and pull requests. R
 4. Cloudflare → DNS: use the exact records shown by the Vercel project. This site's privacy text assumes Cloudflare provides DNS services; update it if proxying or analytics is enabled.
 5. Additional domains: redirect to `https://www.eric-einspaenner.dev`.
 6. Add the site in Google Search Console and submit `/sitemap.xml`.
-7. Keep old GitHub Pages URLs reachable. The new site's "Earlier versions" section links to both; a migration banner/redirect on the old sites requires changes in their own repositories.
+7. Links to the old GitHub Pages websites have been removed at Eric's request. He plans to retire those websites separately.
 
 ## Content provenance and remaining material
 
 English is the site's only language. Source links accompany research and event entries. Eric confirmed equal participation with Mohammad Rezapourian in FOMO26, Healthcare Hackathon Bayern participation in Würzburg/Erlangen/Munich, and his Hackathon Hub and DGMP roles. Speaker/workshop entries were checked against his signed-in LinkedIn activity; DGMP moderation, FOMO results, and the IDHS committee role are also documented by the organisers.
+
+The event overview separates Challenges (including summer school challenge projects) and Hackathons. Each section groups entries by descending year; unknown years are shown last under "Year to be confirmed". The homepage uses the same grouping for its selected events.
+
+Travel data includes Thailand and the US states Massachusetts (Boston), Illinois (Chicago), and New York, as supplied by Eric. Selecting the United States on the world map or in the text list opens the state map. World geometry comes from `world-atlas`; the state map uses the already projected `us-atlas/states-albers-10m.json` ([source and licence](https://github.com/topojson/us-atlas)). Both maps are generated at build time. The country label occupies a fixed-height row to prevent layout movement on hover or focus.
 
 The signed-in LinkedIn posts view was reviewed through its visible end (126 posts/reposts, approximately five years of history, on 30 November 2026). Reposts and recommendations are not evidence of authorship. FruitPunch AI in Practice 2022 is a separate bootcamp/challenge from AI for Coral Reefs. Older course certificates and unrelated reposts were not added as featured work.
 

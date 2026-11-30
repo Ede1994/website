@@ -94,4 +94,12 @@ export const visitedCountries: { id: string; name: string }[] = [
   { id: "191", name: "Croatia" },
   { id: "203", name: "Czech Republic" },
   { id: "788", name: "Tunisia" },
+  { id: "764", name: "Thailand" },
+];
+
+/** FIPS state ids from us-atlas; travel history supplied by Eric. */
+export const visitedUSStates: { id: string; name: string; city?: string }[] = [
+  { id: "25", name: "Massachusetts", city: "Boston" },
+  { id: "17", name: "Illinois", city: "Chicago" },
+  { id: "36", name: "New York" },
 ];
