@@ -3,9 +3,10 @@
 import { useEffect, useState } from "react";
 
 export default function TypingText({ roles }: { roles: readonly string[] }) {
-  const [text, setText] = useState("");
+  const [text, setText] = useState(roles[0] ?? "");
 
   useEffect(() => {
+    if (!roles.length || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let roleIndex = 0;
     let charIndex = 0;
     let deleting = false;
@@ -32,7 +33,8 @@ export default function TypingText({ roles }: { roles: readonly string[] }) {
 
   return (
     <p className="hero-typing">
-      <span>{text}</span>
+      <span className="sr-only">{roles[0]}</span>
+      <span aria-hidden="true">{text}</span>
       <span className="typing-cursor" aria-hidden="true">|</span>
     </p>
   );

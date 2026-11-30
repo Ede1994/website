@@ -12,13 +12,13 @@ export default function WorldMap({ countries, count }: { countries: MapCountry[]
       <div className="map-header">
         <div>
           <p className="map-subtitle">
-            Hover a highlighted country · <span className="country-count">{count}</span> countries so far
+            Explore a highlighted country · <span className="country-count">{count}</span> countries so far
           </p>
         </div>
         <p className={`map-tooltip${tip ? " visible" : ""}`} aria-live="polite">{tip}</p>
       </div>
       <div className="map-wrap">
-        <svg id="world-map" viewBox="0 0 960 520" role="img" aria-label="Map of visited countries">
+        <svg id="world-map" viewBox="0 0 960 520" role="group" aria-label="Map of visited countries">
           <title>Interactive map of countries visited</title>
           {countries.map((c) =>
             c.name ? (
@@ -34,6 +34,12 @@ export default function WorldMap({ countries, count }: { countries: MapCountry[]
                 onMouseLeave={() => setTip("")}
                 onBlur={() => setTip("")}
                 onClick={() => setTip(`${c.name} ✓`)}
+                onKeyDown={(event) => {
+                  if (event.key === "Enter" || event.key === " ") {
+                    event.preventDefault();
+                    setTip(`${c.name} ✓`);
+                  }
+                }}
               />
             ) : (
               <path key={c.id} d={c.d} className="country" />
@@ -45,6 +51,7 @@ export default function WorldMap({ countries, count }: { countries: MapCountry[]
           <span className="legend-item"><span className="legend-swatch legend-swatch--other" /> Not yet</span>
         </div>
       </div>
+      <details className="country-list"><summary>Visited countries as a list</summary><ul>{countries.filter((country) => country.name).map((country) => <li key={country.id}>{country.name}</li>)}</ul></details>
     </>
   );
 }

@@ -1,11 +1,8 @@
-/**
- * TODO before going live: fill in your real, serviceable address.
- * A German imprint (§ 5 DDG) needs a postal address, not just an e-mail.
- */
+/** Postal address supplied by Eric for the legal notice and privacy policy. */
 export const legal = {
   name: "Eric Einspänner",
-  street: "[Straße und Hausnummer]",
-  city: "[PLZ] Magdeburg",
+  street: "Goethestraße 22",
+  city: "39108 Magdeburg",
   country: "Germany",
   email: "eric.einspaenner@med.ovgu.de",
 };

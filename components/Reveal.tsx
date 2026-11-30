@@ -1,35 +1,21 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 
-/** Section wrapper that fades in once it scrolls into view. */
+/** Content stays readable before hydration and when JavaScript is unavailable. */
 export default function Reveal({ id, children }: { id?: string; children: ReactNode }) {
   const ref = useRef<HTMLElement>(null);
-  const [visible, setVisible] = useState(false);
-
   useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setVisible(true);
-      return;
-    }
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setVisible(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.08, rootMargin: "0px 0px -40px 0px" },
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
+    const element = ref.current;
+    if (!element || !element.animate || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let animation: Animation | undefined;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      animation = element.animate([{ opacity: 0.65, transform: "translateY(10px)" }, { opacity: 1, transform: "translateY(0)" }], { duration: 350, easing: "ease-out" });
+      observer.disconnect();
+    }, { threshold: 0, rootMargin: "0px 0px -30px 0px" });
+    observer.observe(element);
+    return () => { observer.disconnect(); animation?.cancel(); };
   }, []);
-
-  return (
-    <section ref={ref} id={id} className={`section${visible ? " visible" : ""}`}>
-      {children}
-    </section>
-  );
+  return <section ref={ref} id={id} className="section">{children}</section>;
 }

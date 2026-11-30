@@ -2,11 +2,19 @@
   "name": "eric-einspaenner-website",
   "version": "1.0.0",
   "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit --incremental false",
+    "test": "node --test tests/*.test.mjs",
+    "test:routes": "node scripts/check-routes.mjs",
+    "check": "npm run lint && npm run typecheck && npm test && npm run build && npm run test:routes"
   },
   "dependencies": {
     "@fontsource-variable/fraunces": "^5.3.0",
@@ -26,6 +34,9 @@
     "@types/react-dom": "^19.3.0",
     "@types/topojson-client": "^3.1.5",
     "@types/topojson-specification": "^1.0.5",
-    "typescript": "^7.0.2"
+    "@typescript/native": "npm:typescript@^7.0.2",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.4.6",
+    "typescript": "npm:@typescript/typescript6@^6.0.2"
   }
 }

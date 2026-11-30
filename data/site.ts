@@ -1,4 +1,5 @@
-export const SITE_URL = "https://eric-einspaenner.dev";
+// Match Vercel's existing primary domain and redirect.
+export const SITE_URL = "https://www.eric-einspaenner.dev";
 
 export const site = {
   name: "Eric Einspänner",
@@ -6,16 +7,17 @@ export const site = {
   location: "Magdeburg, Germany",
   timezone: "Europe/Berlin",
   about:
-    "Medical physicist who builds software for clinical AI and medical data — from neuroimaging pipelines to full-stack platforms.",
+    "Medical physicist, researcher, and software builder connecting clinical questions with practical AI.",
   description:
-    "Eric Einspänner — medical physicist and research group leader for Clinical AI and Medical Imaging at STIMULATE, Magdeburg.",
+    "Eric Einspänner — medical physicist and research group leader at STIMULATE. Clinical AI, medical imaging, software projects, and healthcare collaborations.",
   typingRoles: [
     "Building clinical AI platforms",
     "7T MRI & biomarker analysis",
     "Full-stack medical software",
     "Deep learning for neuroimaging",
   ],
-  stats: { featuredProjects: 6, githubRepos: 24 },
+  workplace: "Research Campus STIMULATE · Otto von Guericke University Magdeburg",
+  researchGroup: "Clinical AI in Medical Imaging",
 } as const;
 
 export type LinkKey = "github" | "scholar" | "linkedin" | "employer" | "clinic" | "email";
@@ -29,7 +31,7 @@ export const links: Record<LinkKey, { label: string; url: string; description: s
   },
   linkedin: {
     label: "LinkedIn",
-    url: "https://www.linkedin.com/in/eric-einsp%C3%A4nner-82a049185/",
+    url: "https://www.linkedin.com/in/dr-eric-einsp%C3%A4nner-82a049185/",
     description: "Professional profile",
   },
   employer: {
@@ -50,8 +52,6 @@ export const links: Record<LinkKey, { label: string; url: string; description: s
 };
 
 export const profileLinkKeys: LinkKey[] = ["github", "linkedin", "scholar"];
-export const heroCta: LinkKey[] = ["github", "scholar", "email"];
-
 export const skills = [
   { category: "Languages", items: ["Python", "TypeScript", "JavaScript", "C++", "Bash", "SQL", "MATLAB"] },
   { category: "Frontend", items: ["React", "Next.js", "Angular", "HTML", "CSS", "Tailwind CSS", "React Native", "Expo"] },
